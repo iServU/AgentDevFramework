@@ -1,0 +1,12 @@
+[submodule "references/context-engineering"]
+	path = references/context-engineering
+	url = https://github.com/coleam00/context-engineering-intro.git
+[submodule "references/bmad-method"]
+	path = references/bmad-method
+	url = https://github.com/bmad-code-org/BMAD-METHOD.git
+[submodule "references/spec-kit"]
+	path = references/spec-kit
+	url = https://github.com/github/spec-kit.git
+[submodule "references/prps-agentic"]
+	path = references/prps-agentic
+	url = https://github.com/Wirasm/PRPs-agentic-eng.git
