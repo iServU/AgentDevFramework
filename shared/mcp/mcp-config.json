@@ -1,0 +1,89 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      },
+      "description": "Current framework documentation retrieval"
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      },
+      "description": "Web search for latest information"
+    },
+    "mem0": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@pinkpixel-dev/mem0-mcp-server",
+        "--key",
+        "${SMITHERY_KEY}",
+        "--profile",
+        "${SMITHERY_PROFILE}"
+      ],
+      "description": "Persistent memory across sessions"
+    },
+    "clear-thought": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smithery/cli@latest",
+        "run",
+        "@waldzellai/clear-thought",
+        "--key",
+        "${SMITHERY_KEY}"
+      ],
+      "description": "Structured reasoning for complex problems"
+    },
+    "archon": {
+      "url": "${ARCHON_URL}",
+      "description": "Project knowledge management and task tracking"
+    },
+    "openmemory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "openmemory"
+      ],
+      "env": {
+        "OPENMEMORY_API_KEY": "${OPENMEMORY_API_KEY}",
+        "CLIENT_NAME": "${CLIENT_NAME}"
+      },
+      "description": "Alternative persistent memory system"
+    },
+    "deepwiki": {
+      "type": "http",
+      "url": "https://mcp.deepwiki.com/sse",
+      "gallery": true,
+      "version": "0.0.1",
+      "description": "GitHub repository documentation and analysis"
+    }
+  },
+  "notes": {
+    "context7": "Optional but recommended for higher rate limits. Get key at https://context7.com",
+    "brave-search": "Required. Free tier provides 2,000 queries/month. Get key at https://brave.com/search/api/",
+    "mem0": "Requires Smithery key. Critical for persistent context across sessions.",
+    "clear-thought": "Requires Smithery key. Use for complex architectural decisions.",
+    "archon": "Optional. Requires self-hosted instance or cloud service.",
+    "openmemory": "Alternative to mem0. Choose one based on preference.",
+    "deepwiki": "No API key required. Great for understanding open-source projects."
+  },
+  "usage": {
+    "context7": "@context7 <library>",
+    "brave-search": "automatic via MCP",
+    "mem0": "/mem0 save <info> OR /mem0 retrieve <query>",
+    "clear-thought": "automatic via MCP for complex reasoning",
+    "archon": "automatic via MCP",
+    "openmemory": "same as mem0",
+    "deepwiki": "@deepwiki <org/repo>"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "agentdevframework-claude",
+  "version": "1.0.0",
+  "description": "Unified AI development framework synthesizing BMAD-METHOD, Spec-Kit, Context Engineering, and PRPs Agentic Engineering for one-pass implementation success",
+  "main": "scripts/deploy.js",
+  "scripts": {
+    "init": "node scripts/init.js",
+    "deploy": "node scripts/deploy.js",
+    "init-docs": "node scripts/init-docs.js",
+    "analyze-docs": "node scripts/analyze-docs.js",
+    "validate": "node scripts/validate.js",
+    "validate:env": "node scripts/validate-env.js",
+    "validate:mcp": "node scripts/validate-mcp.js",
+    "build": "node scripts/build.js",
+    "test": "jest",
+    "format": "prettier --write \"**/*.{js,json,md}\"",
+    "lint": "eslint scripts/ --ext .js",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "bin": {
+    "adf": "scripts/cli.js"
+  },
+  "keywords": [
+    "ai",
+    "development",
+    "framework",
+    "agents",
+    "mcp",
+    "claude",
+    "cursor",
+    "windsurf",
+    "context-engineering"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/AgentDevFramework.git"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.1",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^8.2.6",
+    "js-yaml": "^4.1.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

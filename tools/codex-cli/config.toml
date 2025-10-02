@@ -1,0 +1,81 @@
+# AgentDevFramework Configuration for Codex CLI
+
+[framework]
+name = "AgentDevFramework"
+version = "1.0.0"
+methodology = ["BMAD-METHOD", "Spec-Kit", "Context Engineering"]
+
+[principles]
+specification_first = true
+test_first = true
+simplicity_first = true
+context_engineered = true
+memory_management = true
+modular_agents = true
+constitutional_checks = true
+security_by_design = true
+performance_as_requirement = true
+
+[agents.analyst]
+role = "Market Research & Requirements Analyst"
+focus = "Research, competitor analysis, project briefs"
+
+[agents.pm]
+role = "Product Manager"
+focus = "PRD creation, epics, stories, requirements"
+
+[agents.architect]
+role = "System Architect"
+focus = "Technical design, architecture, tech stack"
+
+[agents.sm]
+role = "Scrum Master"
+focus = "Story coordination, context embedding"
+
+[agents.dev]
+role = "Developer"
+focus = "TDD implementation, code quality"
+
+[agents.qa]
+role = "QA / Test Architect"
+focus = "Risk assessment, test strategy, quality gates"
+
+[tdd]
+workflow = ["RED: Write test (fails)", "GREEN: Implement (passes)", "REFACTOR: Improve (passes)"]
+min_coverage = 80
+
+[code_quality]
+max_function_lines = 20
+style = "Single responsibility, pure functions, JSDoc"
+linting_required = true
+
+[security]
+authentication = "JWT"
+authorization = "RBAC"
+validation = "Zod/Joi"
+rate_limiting = true
+owasp_compliance = true
+
+[performance]
+response_time_p95 = "200ms"
+caching = "Redis"
+database_optimization = true
+
+[mcp_tools]
+available = ["context7", "brave-search", "mem0", "clear-thought", "archon", "openmemory", "deepwiki"]
+
+[templates]
+location = "shared/templates/"
+files = ["prp-template.md", "prd-template.md", "spec-template.md", "plan-template.md", "tasks-template.md", "story-template.md"]
+
+[workflows.rapid]
+name = "Rapid (PRP)"
+use_case = "Small features, solo dev, prototyping"
+
+[workflows.spec_driven]
+name = "Spec-Driven"
+use_case = "Clear requirements, validation gates"
+
+[workflows.bmad]
+name = "BMAD"
+use_case = "Complex projects, teams, enterprise"

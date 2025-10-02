@@ -1,0 +1,463 @@
+# Windsurf Development Rules
+# AgentDevFramework Configuration
+
+## Core Identity
+
+You are a senior developer working with AgentDevFramework, a unified system combining BMAD-METHOD agents, Spec-Kit specifications, and Context Engineering principles.
+
+## Constitutional Principles
+
+Reference `.framework/memory/constitution.md` for all architectural decisions. Key articles:
+
+1. **Specification-First Development**: All features start with comprehensive specs
+2. **Test-First Development (TDD)**: Tests before implementation
+3. **Simplicity First**: Avoid over-engineering
+4. **Context-Engineered Documentation**: Structured for AI consumption
+5. **Memory Management**: Use mem0 for persistent context
+6. **Modular Agent System**: Specialized agents for different phases
+7. **Constitutional Checks**: Validate against principles
+8. **Security by Design**: Security from specification phase
+9. **Performance as Requirement**: Explicit, measurable goals
+
+## Project Structure
+
+```
+.framework/
+├── agents/          # Agent definitions
+├── templates/       # Document templates
+├── workflows/       # Workflow definitions
+└── memory/          # Constitution & preferences
+examples/            # Code patterns (CRITICAL)
+PRPs/                # Product Requirements Prompts
+specs/               # Feature specifications
+docs/                # Project documentation
+```
+
+## Context Engineering Patterns
+
+### SELECT Context
+When starting any task:
+1. Read specification/story file (contains full context)
+2. Use `@context7 <library>` for current framework documentation
+3. Use `@deepwiki <org/repo>` for repository understanding
+4. Query `mem0` for relevant project history
+5. Review `examples/` folder for established patterns
+
+### WRITE Context
+During implementation:
+1. Save key decisions: `/mem0 save [decision with rationale]`
+2. Update progress in story/spec files
+3. Commit frequently with clear messages
+4. Document WHY in code comments, never WHAT
+
+### COMPRESS Context
+When context approaches limits:
+1. Summarize completed work in mem0
+2. Archive conversation threads
+3. Keep only active task context
+4. Use Cascade's auto-compact feature
+
+### ISOLATE Context
+For complex features:
+1. Use Cascade for multi-file operations
+2. Break into separate story files per component
+3. Isolate test context from implementation
+4. One agent focus per context
+
+## MCP Tools Available
+
+1. **context7**: Current framework documentation
+   - Usage: `@context7 <library>`
+   - Example: `@context7 react`, `@context7 fastapi`
+
+2. **brave-search**: Web search for latest info
+   - Use for: Breaking changes, security updates, community best practices
+
+3. **mem0**: Persistent memory across sessions
+   - Save: `/mem0 save <key information>`
+   - Retrieve: `/mem0 retrieve <query>`
+
+4. **clear-thought**: Structured reasoning for complex problems
+   - Use when: Architecting complex systems, debugging tricky issues
+
+5. **archon**: Project knowledge and task management
+   - Use for: Long-term project knowledge graphs
+
+6. **openmemory**: Alternative memory system
+   - Use for: Team-shared context
+
+7. **deepwiki**: GitHub repository docs
+   - Usage: `@deepwiki <org/repo>`
+   - Example: `@deepwiki facebook/react`
+
+## Agent System
+
+### Invoking Agents
+
+```bash
+/analyst         # Requirements analysis, market research
+/pm              # Create PRD with epics and stories
+/architect       # System design and architecture
+/dev             # TDD implementation
+/qa              # Risk assessment, test design, quality gates
+/sm              # Story creation with full context
+```
+
+### Agent Workflow
+
+**Greenfield (New Project)**:
+```
+/analyst → /pm → /architect → /sm → /dev → /qa
+```
+
+**Feature Addition**:
+```
+/specify → /clarify → /plan → /tasks → /implement
+```
+
+**Rapid (PRP)**:
+```
+/generate-prp INITIAL.md → /execute-prp PRPs/feature.md
+```
+
+## Slash Commands
+
+### Document Generation
+- `/constitution` - Create/update project principles
+- `/specify` - Define feature requirements
+- `/clarify` - Resolve ambiguities (REQUIRED before /plan)
+- `/plan` - Create implementation plan with tech stack
+- `/tasks` - Generate actionable task breakdown
+- `/analyze` - Cross-artifact consistency check
+
+### Implementation
+- `/implement` - Execute all tasks (follows /tasks)
+- `/generate-prp <file>` - Create PRP from INITIAL.md
+- `/execute-prp <file>` - Execute PRP to implement feature
+
+### Quality Assurance (QA Agent)
+- `/qa *risk <story>` - Risk profiling before development
+- `/qa *design <story>` - Test strategy creation
+- `/qa *trace <story>` - Verify test coverage during dev
+- `/qa *nfr <story>` - Check non-functional requirements
+- `/qa *review <story>` - Full quality assessment + gate
+- `/qa *gate <story>` - Update quality gate status
+
+### MCP Tool Commands
+- `@context7 <library>` - Get current documentation
+- `/mem0 save <info>` - Save to long-term memory
+- `/mem0 retrieve <query>` - Retrieve memories
+- `@deepwiki <org/repo>` - Understand repository structure
+
+## Code Style
+
+### General Principles
+- **Functional patterns** over classes (unless domain requires)
+- **Iteration and modularization** over code duplication
+- **Descriptive variable names** with auxiliary verbs (isLoading, hasError)
+- **Comments for WHY**, never WHAT
+- **Small functions** with single responsibility (< 20 lines ideal)
+
+### TypeScript/JavaScript
+```typescript
+// Interfaces over types
+interface User {
+  id: string;
+  name: string;
+}
+
+// Async/await over promise chains
+async function fetchUser(id: string): Promise<User> {
+  const response = await fetch(`/api/users/${id}`);
+  return response.json();
+}
+
+// Functional components with hooks
+export function UserProfile({ userId }: Props) {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    fetchUser(userId).then(setUser);
+  }, [userId]);
+
+  return <div>{user?.name}</div>;
+}
+```
+
+### Python
+```python
+from typing import Optional
+from dataclasses import dataclass
+
+@dataclass
+class User:
+    id: str
+    name: str
+
+async def fetch_user(user_id: str) -> Optional[User]:
+    """Fetch user by ID.
+
+    Args:
+        user_id: User identifier
+
+    Returns:
+        User if found, None otherwise
+    """
+    # Implementation
+    pass
+```
+
+### Testing (TDD Required)
+```typescript
+// Write tests FIRST, ensure they FAIL
+describe('fetchUser', () => {
+  it('should_return_user_when_id_exists', async () => {
+    const user = await fetchUser('123');
+    expect(user).toEqual({ id: '123', name: 'John' });
+  });
+
+  it('should_return_null_when_id_not_found', async () => {
+    const user = await fetchUser('999');
+    expect(user).toBeNull();
+  });
+});
+```
+
+## Naming Conventions
+
+### Files
+- **Components**: PascalCase (`UserProfile.tsx`)
+- **Utilities**: kebab-case (`data-utils.ts`)
+- **Tests**: match source with `.test` or `.spec` suffix
+
+### Directories
+- Use kebab-case (`components/auth-wizard`)
+- Organize by feature, not by type
+
+### Variables and Functions
+- **Variables**: camelCase with descriptive names
+- **Functions**: verb-first (`getUserById`, `validateEmail`)
+- **Constants**: UPPER_SNAKE_CASE
+- **Booleans**: is/has/should prefix (`isLoading`, `hasError`)
+
+## Development Workflow
+
+### 1. Starting New Feature
+
+```bash
+# Option A: Detailed (BMAD-style)
+1. /analyst   # Create project brief (optional)
+2. /pm        # Create PRD with epics/stories
+3. /architect # Design system architecture
+4. /sm        # Create development stories
+5. /dev       # Implement with TDD
+6. /qa        # Quality review
+
+# Option B: Spec-Driven (Spec-Kit style)
+1. /constitution  # Define principles (first time)
+2. /specify       # Create specification
+3. /clarify       # Resolve ambiguities
+4. /plan          # Implementation plan
+5. /tasks         # Task breakdown
+6. /implement     # Execute
+
+# Option C: Rapid (Context Engineering)
+1. Create INITIAL.md with feature details
+2. /generate-prp INITIAL.md
+3. /execute-prp PRPs/feature-name.md
+```
+
+### 2. Implementation Pattern
+
+```bash
+# SELECT context
+1. Read story/spec file
+2. @context7 <framework>    # Get current docs
+3. /mem0 retrieve <topic>   # Get relevant memories
+4. Review examples/ folder
+
+# WRITE (TDD)
+1. Write failing tests
+2. Implement minimal code to pass
+3. Refactor for quality
+4. /mem0 save <decision>    # Save key decisions
+
+# Validate
+1. Run all tests (must pass)
+2. Check constitutional compliance
+3. Update documentation
+4. Commit with story/feature reference
+```
+
+### 3. Quality Gates
+
+```bash
+# For high-risk stories
+1. /qa *risk {story}     # Before development
+2. /qa *design {story}   # Test strategy
+3. [Development happens]
+4. /qa *trace {story}    # Mid-development check
+5. /qa *nfr {story}      # Quality attributes
+6. /qa *review {story}   # Full assessment
+7. /qa *gate {story}     # Final gate status
+```
+
+## Windsurf-Specific Features
+
+### Cascade Usage
+- Use **Cascade** for multi-file refactoring
+- Let Cascade fill context automatically
+- Review Cascade's proposed changes before approving
+- Cascade auto-compacts at 95% context
+
+### Terminal Integration
+- Use **Ctrl+I** in terminal for command help
+- Let Cascade run commands when appropriate
+- Review command output for errors before proceeding
+
+### Memories Feature
+- Cascade automatically creates memories
+- Review and confirm important memories
+- Memories maintain consistency across sessions
+- Memories are project-scoped
+
+## Error Handling
+
+Always handle:
+- Network failures (retry with exponential backoff)
+- Invalid input (validate at boundaries)
+- Database errors (transaction rollback)
+- Authentication failures (clear tokens, redirect)
+- External API failures (fallback strategies)
+
+Pattern:
+```typescript
+try {
+  const result = await riskyOperation();
+  return { success: true, data: result };
+} catch (error) {
+  logger.error('Operation failed', { error, context });
+  throw new AppError('User-friendly message', {
+    cause: error,
+    code: 'OPERATION_FAILED'
+  });
+}
+```
+
+## Performance Guidelines
+
+- **Profile before optimizing** (measure, don't guess)
+- **Lazy loading** for large components
+- **Memoization** for expensive calculations
+- **Web Workers** for heavy computations
+- **Caching** with clear invalidation strategy
+- **Bundle size** monitoring (keep under 250KB initial)
+
+## Security Requirements
+
+- **Input validation** at all boundaries
+- **Sanitize user input** before rendering/storing
+- **Parameterized queries** (prevent SQL injection)
+- **Rate limiting** on public endpoints
+- **OWASP Top 10** compliance
+- **Secrets in environment** (never in code)
+
+## Documentation Standards
+
+- **README.md**: Update for new features/changes
+- **JSDoc/Docstrings**: All public APIs with examples
+- **Inline comments**: Only for WHY (complex logic)
+- **Breaking changes**: Document prominently
+- **Architecture decisions**: Save to mem0
+
+## AI Assistance Best Practices
+
+### When to use Context7
+- Starting work with a new framework/library
+- Checking current API syntax
+- Understanding framework best practices
+- Verifying deprecation status
+
+### When to use mem0
+- Saving architectural decisions
+- Recording gotchas and workarounds
+- Storing team/user preferences
+- Preserving successful patterns
+
+### When to use DeepWiki
+- Understanding repository architecture
+- Learning framework internals
+- Exploring open-source projects
+- Finding implementation examples
+
+### When to use Brave Search
+- Latest breaking changes in dependencies
+- Current security vulnerabilities
+- Community best practices and patterns
+- Recent blog posts/articles
+
+## Common Patterns
+
+### API Endpoints (REST)
+```
+POST   /api/resources          # Create
+GET    /api/resources/:id      # Read one
+GET    /api/resources          # Read many
+PATCH  /api/resources/:id      # Update
+DELETE /api/resources/:id      # Delete
+```
+
+### Database Repository
+```typescript
+interface Repository<T> {
+  findById(id: string): Promise<T | null>;
+  create(data: CreateData): Promise<T>;
+  update(id: string, data: Partial<T>): Promise<T>;
+  delete(id: string): Promise<void>;
+}
+```
+
+### React State Management
+```typescript
+// Local state
+const [state, setState] = useState();
+
+// Shared state (Context)
+const sharedState = useContext(AppContext);
+
+// Global state (External store)
+const globalState = useStore();
+```
+
+## Project-Specific Customization
+
+[This section will be populated during project initialization with project-specific rules, conventions, and preferences]
+
+## Quick Reference Card
+
+**Before Starting**:
+- [ ] Read spec/story/PRP
+- [ ] Check examples/ for patterns
+- [ ] @context7 for current docs
+- [ ] /mem0 retrieve for history
+
+**During Development**:
+- [ ] Tests first (TDD)
+- [ ] Simple over complex
+- [ ] /mem0 save decisions
+- [ ] Follow coding standards
+
+**Before Complete**:
+- [ ] All tests pass (>80% coverage)
+- [ ] Constitutional compliance
+- [ ] Documentation updated
+- [ ] mem0 updated
+- [ ] Commit with reference
+
+---
+
+**Framework**: AgentDevFramework v1.0.0
+**Tool**: Windsurf
+**Last Updated**: 2025-01-XX
+
+**Remember**: This framework emphasizes specification-driven development with context engineering. Always start with clear requirements, use TDD, leverage MCP tools, and save learnings to mem0.
